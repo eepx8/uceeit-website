@@ -1,7 +1,7 @@
 'use client'
 import React, { useRef, useEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { prefersReducedMotion } from '@/lib/motion'
 import { useSmoothScrollReady } from '@/components/SmoothScroll'
 import { createScrollRevealTimeline } from '@/lib/scrollReveal'
 import {
@@ -15,10 +15,7 @@ import {
   CardBody,
   ImageColumn,
   FeatureImage,
-  FeatureVideo,
 } from './styles'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const featureCards = [
   {
@@ -68,16 +65,14 @@ const featureCards = [
         Export structures and documentation in multiple formats for presentations, legal review, compliance workflows, or internal collaboration. Keep outputs consistent across teams and systems.
       </>
     ),
-    imageSrc: '/img/Feature_3.mp4',
+    imageSrc: '/img/Feature_3.jpg',
     imageAlt: 'Export and share corporate structures on mobile',
-    isVideo: true,
   },
 ]
 
 const SCALE_MIN = 0.85
-const FADE_MIN = 0
 const ENTER_END = 'top 55%'
-const SCRUB = 0.4
+const SCRUB = 0.55
 const TEXT_REVEAL_START = 'top 78%'
 const TEXT_REVEAL_DURATION = 0.32
 const TEXT_REVEAL_GAP = 0.04
@@ -91,59 +86,47 @@ const FeatureCards: React.FC = () => {
   useEffect(() => {
     if (!scrollReady) return
 
+    const section = sectionRef.current
     const cards = cardRefs.current.filter(Boolean) as HTMLElement[]
-    const triggers: ScrollTrigger[] = []
+    const transforms = transformRefs.current.filter(Boolean) as HTMLDivElement[]
 
-    cards.forEach((card) => {
-      const tag = card.querySelector('[data-reveal="tag"]')
-      const title = card.querySelector('[data-reveal="title"]')
-      const body = card.querySelector('[data-reveal="body"]')
-      const textElements = [tag, title, body].filter(Boolean) as Element[]
+    if (!section || cards.length === 0) return
 
-      if (textElements.length === 0) return
+    let mm: gsap.MatchMedia | undefined
 
-      triggers.push(
+    const ctx = gsap.context(() => {
+      cards.forEach((card) => {
+        const tag = card.querySelector('[data-reveal="tag"]')
+        const title = card.querySelector('[data-reveal="title"]')
+        const body = card.querySelector('[data-reveal="body"]')
+        const textElements = [tag, title, body].filter(Boolean) as Element[]
+
+        if (textElements.length === 0) return
+
         createScrollRevealTimeline(card, textElements, {
           start: TEXT_REVEAL_START,
           duration: TEXT_REVEAL_DURATION,
           gap: TEXT_REVEAL_GAP,
-        }),
-      )
-    })
-
-    ScrollTrigger.refresh()
-
-    return () => {
-      triggers.forEach((trigger) => trigger.kill())
-    }
-  }, [scrollReady])
-
-  useEffect(() => {
-    if (!scrollReady) return
-
-    ScrollTrigger.config({ limitCallbacks: true })
-
-    const mm = gsap.matchMedia()
-
-    mm.add('(min-width: 768px)', () => {
-      const section = sectionRef.current
-      const cards = cardRefs.current.filter(Boolean) as HTMLElement[]
-      const transforms = transformRefs.current.filter(Boolean) as HTMLDivElement[]
-
-      if (!section || cards.length === 0 || transforms.length !== cards.length) return
-
-      const lastCard = cards[cards.length - 1]
-      const stackedCards = cards.slice(0, -1)
-      const triggers: ScrollTrigger[] = []
-
-      transforms.forEach((inner) => {
-        gsap.set(inner, { scale: SCALE_MIN, opacity: 1, force3D: true })
+        })
       })
 
-      cards.forEach((card, i) => {
-        const inner = transforms[i]
+      if (prefersReducedMotion()) return
 
-        triggers.push(
+      mm = gsap.matchMedia()
+
+      mm.add('(min-width: 768px)', () => {
+        if (transforms.length !== cards.length) return
+
+        const lastCard = cards[cards.length - 1]
+        const stackedCards = cards.slice(0, -1)
+
+        transforms.forEach((inner) => {
+          gsap.set(inner, { scale: SCALE_MIN, force3D: true })
+        })
+
+        cards.forEach((card, i) => {
+          const inner = transforms[i]
+
           ScrollTrigger.create({
             trigger: card,
             start: 'top bottom',
@@ -152,14 +135,12 @@ const FeatureCards: React.FC = () => {
             animation: gsap.fromTo(
               inner,
               { scale: SCALE_MIN },
-              { scale: 1, ease: 'none' },
+              { scale: 1, ease: 'none', force3D: true },
             ),
-          }),
-        )
+          })
 
-        if (i === cards.length - 1) return
+          if (i === cards.length - 1) return
 
-        triggers.push(
           ScrollTrigger.create({
             trigger: card,
             start: 'center center',
@@ -168,35 +149,28 @@ const FeatureCards: React.FC = () => {
             pin: true,
             pinSpacing: false,
             anticipatePin: 1,
-          }),
-        )
+            pinType: 'transform',
+          })
 
-        const shrinkTimeline = gsap.timeline()
-        shrinkTimeline.fromTo(
-          inner,
-          { scale: 1, opacity: 1 },
-          { scale: SCALE_MIN, opacity: FADE_MIN, ease: 'none' },
-          0,
-        )
-
-        triggers.push(
           ScrollTrigger.create({
             trigger: cards[i + 1],
             start: 'top bottom',
             end: ENTER_END,
             scrub: SCRUB,
-            animation: shrinkTimeline,
-          }),
-        )
-      })
+            animation: gsap.fromTo(
+              inner,
+              { scale: 1 },
+              { scale: SCALE_MIN, ease: 'none', force3D: true },
+            ),
+          })
+        })
 
-      const pricingSection = document.querySelector('#pricing')
-      if (pricingSection && stackedCards.length > 0) {
-        const setStackedOpacity = stackedCards.map((card) =>
-          gsap.quickSetter(card, 'opacity'),
-        )
+        const pricingSection = document.querySelector('#pricing')
+        if (pricingSection && stackedCards.length > 0) {
+          const setStackedOpacity = stackedCards.map((card) =>
+            gsap.quickSetter(card, 'opacity'),
+          )
 
-        triggers.push(
           ScrollTrigger.create({
             trigger: pricingSection,
             start: 'top 90%',
@@ -209,18 +183,15 @@ const FeatureCards: React.FC = () => {
             onLeaveBack: () => {
               setStackedOpacity.forEach((setOpacity) => setOpacity(1))
             },
-          }),
-        )
-      }
+          })
+        }
+      })
+    }, section)
 
-      ScrollTrigger.refresh()
-
-      return () => {
-        triggers.forEach((trigger) => trigger.kill())
-      }
-    })
-
-    return () => mm.revert()
+    return () => {
+      mm?.revert()
+      ctx.revert()
+    }
   }, [scrollReady])
 
   return (
@@ -239,24 +210,13 @@ const FeatureCards: React.FC = () => {
               <CardBody data-reveal="body">{card.body}</CardBody>
             </TextColumn>
             <ImageColumn>
-              {card.isVideo ? (
-                <FeatureVideo
-                  src={card.imageSrc}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label={card.imageAlt}
-                />
-              ) : (
-                <FeatureImage
-                  src={card.imageSrc}
-                  alt={card.imageAlt}
-                  decoding="async"
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                />
-              )}
+              <FeatureImage
+                src={card.imageSrc}
+                alt={card.imageAlt}
+                decoding="async"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+              />
             </ImageColumn>
           </CardTransform>
         </Card>

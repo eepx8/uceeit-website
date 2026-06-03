@@ -1,13 +1,13 @@
 import styled from 'styled-components'
 import { media } from '@/styles/breakpoints'
+import { layoutContainer } from '@/styles/layout'
 
 export const FooterOuter = styled.footer`
-  padding: 0 20px 32px;
-  max-width: 1400px;
-  margin: 0 auto;
+  padding-bottom: 32px;
+  ${layoutContainer}
 
   ${media.maxMd} {
-    padding: 0 var(--spacing-md) max(32px, env(safe-area-inset-bottom));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
   }
 `
 
@@ -18,14 +18,14 @@ export const FooterBar = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 40px;
+  padding: 0 56px;
   min-height: 96px;
 
   ${media.maxMd} {
     flex-direction: column;
     align-items: center;
     gap: 24px;
-    padding: 32px 20px;
+    padding: 32px 32px;
   }
 `
 
@@ -33,7 +33,6 @@ export const FooterLinks = styled.div`
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: 1110px;
   justify-content: space-between;
   gap: 24px;
 

@@ -8,6 +8,7 @@ export const HeroGraphLayer = styled.div`
   pointer-events: none;
   display: none;
   overflow: visible;
+  contain: layout style paint;
 
   ${media.md} {
     display: block;

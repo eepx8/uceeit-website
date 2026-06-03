@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 import Button from '@/components/Button'
 import { media } from '@/styles/breakpoints'
+import { layoutContainer } from '@/styles/layout'
 
 export const NavOuter = styled.nav`
   position: fixed;
@@ -10,40 +11,55 @@ export const NavOuter = styled.nav`
   z-index: var(--z-sticky);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
+  justify-content: center;
   pointer-events: none;
-  will-change: opacity, transform;
-  opacity: 0;
 
   ${media.maxMd} {
     top: max(16px, env(safe-area-inset-top));
-    padding: 0 12px;
-    padding-left: max(12px, env(safe-area-inset-left));
-    padding-right: max(12px, env(safe-area-inset-right));
   }
 `
 
-export const FrostedBar = styled.div`
-  width: 100%;
-  max-width: 1404px;
-  margin: 0 auto;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 32px;
+export const FrostedBackdrop = styled.div`
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: var(--nav-bg-color);
   backdrop-filter: var(--nav-bg-blur);
   -webkit-backdrop-filter: var(--nav-bg-blur);
+  pointer-events: none;
+`
+
+export const FrostedBar = styled.div`
+  position: relative;
+  ${layoutContainer}
+  height: 64px;
+  padding: 0 32px;
+  overflow: hidden;
+  isolation: isolate;
   border-radius: 20px;
-  border: 1px solid rgba(36, 36, 36, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 8px 32px rgba(36, 36, 36, 0.06);
   pointer-events: auto;
 
   ${media.maxMd} {
-    width: 100%;
     height: 56px;
     padding: 0 16px;
+  }
+`
+
+export const FrostedBarContent = styled.div`
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+
+  ${media.maxMd} {
     justify-content: center;
   }
 `

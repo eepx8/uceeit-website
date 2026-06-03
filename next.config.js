@@ -10,6 +10,9 @@ const nextConfig = {
   sassOptions: {
     includePaths: ['./src/styles'],
   },
+  experimental: {
+    optimizePackageImports: ['gsap'],
+  },
 }
 
 module.exports = nextConfig

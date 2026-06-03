@@ -1,8 +1,9 @@
 'use client'
-import React, { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
+import React, { useEffect, useRef } from 'react'
+import dynamic from 'next/dynamic'
+import { gsap } from '@/lib/gsap'
+import { prefersReducedMotion } from '@/lib/motion'
 import Button from '@/components/Button'
-import HeroGraph from './HeroGraph'
 import {
   HERO_BG_DURATION,
   HERO_STAGGER,
@@ -22,6 +23,8 @@ import {
   ButtonRow,
 } from './styles'
 
+const HeroGraph = dynamic(() => import('./HeroGraph'), { ssr: false })
+
 const BUTTON_STAGGER = 0.02
 
 const titleWords = [
@@ -39,7 +42,7 @@ const Hero: React.FC = () => {
   const pillRef = useRef<HTMLSpanElement>(null)
   const buttonRef = useRef<HTMLDivElement>(null)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const bg = bgRef.current
     const title = titleRef.current
     const description = descriptionRef.current
@@ -50,11 +53,24 @@ const Hero: React.FC = () => {
 
     const words = title.querySelectorAll('[data-title-word]')
 
+    if (prefersReducedMotion()) {
+      gsap.set([bg, words, description, pill, button], { opacity: 1, y: 0, clearProps: 'transform' })
+      return
+    }
+
     gsap.set(bg, { opacity: 0 })
     gsap.set(words, { opacity: 0, y: 16 })
     gsap.set([description, pill, button], { opacity: 0, y: 16 })
 
-    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } })
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      onStart: () => {
+        gsap.set([words, description, pill, button], { willChange: 'transform, opacity' })
+      },
+      onComplete: () => {
+        gsap.set([words, description, pill, button], { willChange: 'auto' })
+      },
+    })
 
     tl.to(bg, { opacity: 1, duration: HERO_BG_DURATION })
       .to(

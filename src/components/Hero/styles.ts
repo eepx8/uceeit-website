@@ -14,7 +14,7 @@ export const HeroSection = styled.section`
 
   ${media.maxMd} {
     min-height: 100svh;
-    padding: 104px var(--spacing-md) 48px;
+    padding: 104px var(--layout-gutter) 48px;
   }
 `
 
@@ -26,7 +26,6 @@ export const HeroBackground = styled.div`
   background-size: 32px 32px;
   z-index: 0;
   pointer-events: none;
-  will-change: opacity;
   opacity: 0;
 `
 
@@ -92,7 +91,6 @@ export const Pill = styled.span`
   border-radius: 8px;
   padding: var(--spacing-xs) 14px;
   box-shadow: var(--color-card-shadow);
-  will-change: opacity, transform;
   opacity: 0;
 `
 
@@ -120,7 +118,6 @@ export const TitleWord = styled.span<{ $bold?: boolean }>`
   margin-right: 0.28em;
   font-weight: ${({ $bold }) =>
     $bold ? 'var(--font-weight-semibold)' : 'inherit'};
-  will-change: opacity, transform;
   opacity: 0;
 
   &:last-child {
@@ -135,7 +132,6 @@ export const Description = styled.p`
   line-height: 28px;
   margin: 0;
   max-width: 566px;
-  will-change: opacity, transform;
   opacity: 0;
 
   ${media.maxMd} {
@@ -152,7 +148,6 @@ export const ButtonRow = styled.div`
   width: 100%;
   max-width: 320px;
   margin-top: 0;
-  will-change: opacity, transform;
   opacity: 0;
 
   ${media.sm} {

@@ -1,8 +1,7 @@
 'use client'
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { gsap } from '@/lib/gsap'
 import { useSmoothScrollReady } from '@/components/SmoothScroll'
 import { createScrollRevealTimeline } from '@/lib/scrollReveal'
 import Button from '@/components/Button'
@@ -83,8 +82,6 @@ const plans = [
 
 const UNIT_ANIMATION_DELAY = 0.05
 const DISCOUNT_ANIMATION_DELAY = 0.05
-
-gsap.registerPlugin(ScrollTrigger)
 
 const Pricing: React.FC = () => {
   const scrollReady = useSmoothScrollReady()
@@ -203,8 +200,6 @@ const Pricing: React.FC = () => {
       toggle,
       cards,
     ])
-
-    ScrollTrigger.refresh()
 
     return () => {
       trigger.kill()

@@ -1,14 +1,14 @@
-'use client'
-
 import styled from 'styled-components'
 import { media } from '@/styles/breakpoints'
+import { layoutContainer } from '@/styles/layout'
 
 export const Section = styled.section`
   position: relative;
   z-index: 2;
-  padding: 17.5vh var(--spacing-md) 8vh;
-  max-width: 1440px;
-  margin: 0 auto;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+  padding: 17.5vh 0 8vh;
+  ${layoutContainer}
 
   &::before {
     content: '';
@@ -22,7 +22,7 @@ export const Section = styled.section`
   }
 
   ${media.md} {
-    padding: 20vh 54px 10vh;
+    padding: 20vh 0 10vh;
   }
 
   ${media.maxMd} {
@@ -49,7 +49,6 @@ export const SectionTitle = styled.h2`
   color: var(--color-text);
   line-height: 36px;
   margin: 0 0 15px;
-  will-change: opacity, transform;
   opacity: 0;
 
   strong {
@@ -68,7 +67,6 @@ export const SectionSubtitle = styled.p`
   color: var(--color-text-muted);
   line-height: 28px;
   margin: 0 auto;
-  will-change: opacity, transform;
   opacity: 0;
 `
 
@@ -77,9 +75,8 @@ export const ToggleRow = styled.div`
   align-items: center;
   justify-content: flex-end;
   gap: var(--spacing-sm);
-  max-width: 1182px;
+  width: 100%;
   margin: 0 auto var(--spacing-md);
-  will-change: opacity, transform;
   opacity: 0;
 
   ${media.maxMd} {
@@ -129,7 +126,7 @@ export const Grid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
-  max-width: 1182px;
+  width: 100%;
   margin: 0 auto;
 
   ${media.md} {
@@ -148,7 +145,6 @@ export const Card = styled.div`
   flex-direction: column;
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(2px);
-  will-change: opacity, transform;
   opacity: 0;
 
   ${media.md} {
@@ -180,7 +176,6 @@ export const DiscountBadge = styled.span`
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.04em;
   color: #35966A;
-  will-change: opacity, transform;
 `
 
 export const PriceBlock = styled.div`
@@ -233,14 +228,12 @@ export const Price = styled.div`
 
 export const PriceAmount = styled.span`
   display: inline-block;
-  will-change: opacity, transform;
 `
 
 export const PriceUnit = styled.span`
   display: inline-block;
   margin-left: 8px;
   font-size: var(--font-size-base);
-  will-change: opacity, transform;
 `
 
 export const PriceDescription = styled.p`

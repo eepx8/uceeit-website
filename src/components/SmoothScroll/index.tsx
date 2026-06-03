@@ -1,24 +1,23 @@
 'use client'
 
-import React, { createContext, useContext, useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useSyncExternalStore } from 'react'
 import Lenis from 'lenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { setLenisInstance } from '@/lib/scroll'
+import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { prefersReducedMotion } from '@/lib/motion'
+import {
+  setLenisInstance,
+  setScrollReady,
+  subscribeScrollReady,
+  getScrollReadySnapshot,
+} from '@/lib/scroll'
 import 'lenis/dist/lenis.css'
 
-gsap.registerPlugin(ScrollTrigger)
-
-type SmoothScrollContextValue = {
-  ready: boolean
-}
-
-const SmoothScrollContext = createContext<SmoothScrollContextValue>({
-  ready: false,
-})
-
 export function useSmoothScrollReady() {
-  return useContext(SmoothScrollContext).ready
+  return useSyncExternalStore(
+    subscribeScrollReady,
+    getScrollReadySnapshot,
+    () => false,
+  )
 }
 
 export default function SmoothScrollProvider({
@@ -26,17 +25,20 @@ export default function SmoothScrollProvider({
 }: {
   children: React.ReactNode
 }) {
-  const [ready, setReady] = useState(false)
-
   useLayoutEffect(() => {
+    if (prefersReducedMotion()) {
+      setScrollReady(true)
+      return () => setScrollReady(false)
+    }
+
     const lenis = new Lenis({
       lerp: 0.1,
       smoothWheel: true,
-      syncTouch: true,
+      syncTouch: false,
+      touchMultiplier: 1.15,
     })
 
     setLenisInstance(lenis)
-
     lenis.on('scroll', ScrollTrigger.update)
 
     const onTick = (time: number) => {
@@ -44,25 +46,16 @@ export default function SmoothScrollProvider({
     }
 
     gsap.ticker.add(onTick)
-    gsap.ticker.lagSmoothing(0)
-
-    setReady(true)
-
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh()
-    })
+    gsap.ticker.lagSmoothing(500, 33)
+    setScrollReady(true)
 
     return () => {
-      setReady(false)
+      setScrollReady(false)
       gsap.ticker.remove(onTick)
       setLenisInstance(null)
       lenis.destroy()
     }
   }, [])
 
-  return (
-    <SmoothScrollContext.Provider value={{ ready }}>
-      {children}
-    </SmoothScrollContext.Provider>
-  )
+  return children
 }

@@ -1,8 +1,6 @@
 'use client'
 
 import React, { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useSmoothScrollReady } from '@/components/SmoothScroll'
 import { createScrollRevealTimeline } from '@/lib/scrollReveal'
 import Button from '@/components/Button'
@@ -15,8 +13,6 @@ import {
   Subtitle,
   ButtonRow,
 } from './styles'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const CtaBlock: React.FC = () => {
   const scrollReady = useSmoothScrollReady()
@@ -43,8 +39,6 @@ const CtaBlock: React.FC = () => {
       subtitle,
       button,
     ])
-
-    ScrollTrigger.refresh()
 
     return () => {
       trigger.kill()

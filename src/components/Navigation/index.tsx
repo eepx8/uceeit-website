@@ -1,6 +1,6 @@
 'use client'
-import React, { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
+import React, { useEffect, useRef } from 'react'
+import { gsap } from '@/lib/gsap'
 import { handleAnchorClick } from '@/lib/scroll'
 import {
   NavOuter,
@@ -8,6 +8,8 @@ import {
   NavLinks,
   NavLinkButton,
   FrostedBar,
+  FrostedBackdrop,
+  FrostedBarContent,
   RightGroup,
   Logo,
   NavSeparator,
@@ -20,22 +22,24 @@ const navLinks = [
 ]
 
 const Navigation: React.FC = () => {
-  const navRef = useRef<HTMLElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
 
-  useLayoutEffect(() => {
-    const nav = navRef.current
-    if (!nav) return
+  useEffect(() => {
+    const content = contentRef.current
+    if (!content) return
 
     gsap.fromTo(
-      nav,
+      content,
       { opacity: 0, y: -12 },
       { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.15 },
     )
   }, [])
 
   return (
-    <NavOuter ref={navRef}>
+    <NavOuter>
       <FrostedBar>
+        <FrostedBackdrop aria-hidden />
+        <FrostedBarContent ref={contentRef}>
         <LogoLink
           href="#top"
           onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -68,6 +72,7 @@ const Navigation: React.FC = () => {
             Start Building →
           </NavCtaButton>
         </RightGroup>
+        </FrostedBarContent>
       </FrostedBar>
     </NavOuter>
   )

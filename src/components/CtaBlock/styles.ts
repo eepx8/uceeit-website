@@ -1,7 +1,6 @@
-'use client'
-
 import styled from 'styled-components'
 import { media } from '@/styles/breakpoints'
+import { layoutContainer } from '@/styles/layout'
 
 export const Outer = styled.div`
   position: relative;
@@ -38,16 +37,17 @@ export const Outer = styled.div`
 export const Section = styled.section`
   position: relative;
   z-index: 2;
-  padding: 16vh var(--spacing-md) 26vh;
-  max-width: 1440px;
-  margin: 0 auto;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+  padding: 16vh 0 26vh;
+  ${layoutContainer}
 
   ${media.md} {
-    padding: 18vh 54px 32vh;
+    padding: 18vh 0 32vh;
   }
 
   ${media.maxMd} {
-    padding: 12vh var(--spacing-md) 16vh;
+    padding: 12vh 0 16vh;
   }
 `
 
@@ -81,7 +81,6 @@ export const Pill = styled.span`
   border-radius: 8px;
   padding: var(--spacing-xs) 14px;
   box-shadow: var(--color-card-shadow);
-  will-change: opacity, transform;
   opacity: 0;
 `
 
@@ -92,7 +91,6 @@ export const Title = styled.h2`
   color: var(--color-text);
   line-height: 36px;
   margin: 0;
-  will-change: opacity, transform;
   opacity: 0;
 
   strong {
@@ -111,7 +109,6 @@ export const Subtitle = styled.p`
   color: var(--color-text-muted);
   line-height: 28px;
   margin: 0;
-  will-change: opacity, transform;
   opacity: 0;
 
   ${media.maxMd} {
@@ -122,7 +119,6 @@ export const Subtitle = styled.p`
 
 export const ButtonRow = styled.div`
   margin-top: 0;
-  will-change: opacity, transform;
   opacity: 0;
 
   ${media.maxMd} {

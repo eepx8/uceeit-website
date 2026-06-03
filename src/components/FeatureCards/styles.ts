@@ -1,16 +1,13 @@
 import styled from 'styled-components'
 import { media } from '@/styles/breakpoints'
+import { layoutContainer } from '@/styles/layout'
 
 export const Section = styled.section`
   position: relative;
   z-index: 1;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-md);
-
-  ${media.md} {
-    padding: 0 54px;
-  }
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+  ${layoutContainer}
 `
 
 export const Card = styled.section`
@@ -28,7 +25,6 @@ export const Card = styled.section`
 
   ${media.md} {
     width: 100%;
-    max-width: 1333px;
     margin: 0 auto 70vh;
     height: 80vh;
     min-height: 580px;
@@ -102,7 +98,6 @@ export const TagPill = styled.span<{ $color: 'orange' | 'blue' | 'green' }>`
   letter-spacing: 0.06em;
   padding: var(--spacing-xs) 12px;
   border-radius: 8px;
-  will-change: opacity, transform;
   opacity: 0;
 
   ${({ $color }) => {
@@ -136,7 +131,6 @@ export const CardTitle = styled.h2`
   color: var(--color-text);
   line-height: 40px;
   margin: 0;
-  will-change: opacity, transform;
   opacity: 0;
 
   strong {
@@ -155,7 +149,6 @@ export const CardBody = styled.p`
   color: var(--color-text-muted);
   line-height: 24px;
   margin: 0;
-  will-change: opacity, transform;
   opacity: 0;
 
   ${media.maxMd} {
@@ -189,18 +182,6 @@ export const ImageColumn = styled.div`
 `
 
 export const FeatureImage = styled.img`
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: translate3d(0, 0, 0);
-
-  ${media.maxMd} {
-    border-radius: 0;
-  }
-`
-
-export const FeatureVideo = styled.video`
   width: 100%;
   height: 100%;
   object-fit: cover;

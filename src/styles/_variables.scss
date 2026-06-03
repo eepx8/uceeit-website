@@ -56,12 +56,21 @@ $breakpoint-xxl: 1536px;
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
 
-  --nav-bg-blur: blur(140px);
-  --nav-bg-color: rgba(252, 252, 252, 0.45);
+  --nav-bg-blur: blur(24px) saturate(180%);
+  --nav-bg-color: rgba(252, 252, 252, 0.42);
 
   --z-sticky: 1020;
   --z-modal-backdrop: 1040;
   --z-modal: 1050;
+
+  --layout-max-width: 1440px;
+  --layout-gutter: 16px;
+}
+
+@media (min-width: #{$breakpoint-md}) {
+  :root {
+    --layout-gutter: 54px;
+  }
 }
 
 @media (max-width: #{$breakpoint-md - 1}) {
@@ -69,6 +78,8 @@ $breakpoint-xxl: 1536px;
     --font-size-xxl: 28px;
     --font-size-xl: 24px;
     --font-size-lg: 20px;
+    --nav-bg-blur: blur(16px) saturate(160%);
+    --nav-bg-color: rgba(252, 252, 252, 0.72);
   }
 }
 

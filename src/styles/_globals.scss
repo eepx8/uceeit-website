@@ -72,6 +72,13 @@ input, textarea, select {
   outline-offset: 2px;
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --nav-bg-blur: none;
+    --nav-bg-color: rgba(252, 252, 252, 0.94);
+  }
+}
+
 @media (max-width: 767px) {
   html {
     overflow-x: clip;
